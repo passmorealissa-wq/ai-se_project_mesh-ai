@@ -1,0 +1,38 @@
+{
+  "name": "ai-se_project_mesh-ai",
+  "version": "1.0.0",
+  "description": "A server for the MeshAI project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "nodemon --exec tsx src/index.ts",
+    "lint": "eslint src/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/passmorealissa-wq/ai-se_project_mesh-ai.git"
+  },
+  "keywords": [],
+  "author": "Alissa Passmore",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/passmorealissa-wq/ai-se_project_mesh-ai/issues"
+  },
+  "homepage": "https://github.com/passmorealissa-wq/ai-se_project_mesh-ai#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
