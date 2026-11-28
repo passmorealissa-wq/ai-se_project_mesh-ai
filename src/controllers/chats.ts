@@ -27,17 +27,11 @@ export const getChatsById = (req: Request, res: Response): void => {
 }
 
 export const deleteChatById = (req: Request, res: Response): void => {
-    const chatId = req.params.id;
-
-
     res.status(204).end();
     
 }
 
 export const postChatMessages = (req: Request, res: Response): void => {
-    const chatId = req.params.id;
-    const message = req.body.message;
-
     res.status(201).json({ 
         success: true,
         data: { message: "Stub reply" },
