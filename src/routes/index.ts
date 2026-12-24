@@ -3,7 +3,7 @@ import { authRouter } from './auth.js';
 import { documentsRouter } from './documents.js';
 import { queryRouter } from './query.js';
 import { chatsRouter } from './chats.js';
-import { auth } from '../middleware/auth.js';
+
 
 const router = Router();
 

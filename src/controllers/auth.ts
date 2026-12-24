@@ -55,7 +55,9 @@ export const postRegister = async (req: Request, res: Response): Promise<void> =
   name,
 });
 
-  const { password: _password, ...userData } = user.toObject();    
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const { password: _password, ...userData } = user.toObject();
+    
 
   res.status(201).json({
     success: true,
@@ -100,6 +102,7 @@ export const postLogin = async (req: Request, res: Response): Promise<void> => {
 
   const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET!, { expiresIn: '7d' });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { password: _password, ...userData } = user.toObject();    
 
 

@@ -35,7 +35,7 @@ export const uploadDocument = async (req: Request, res: Response) => {
  const embedding = await createEmbedding(chunk);
  
 
- const createdChunk = await Chunk.create({
+  await Chunk.create({
    documentId: document._id,
    text: chunk,
    embedding,
