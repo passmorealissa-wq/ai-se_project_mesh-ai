@@ -108,7 +108,12 @@ export const postLogin = async (req: Request, res: Response): Promise<void> => {
 
   res.status(200).json({
     success: true,
-    data: { token, user: userData, userId: user._id },
+    data: { token, 
+    user: { userId: user._id,
+            email: user.email,
+            name: user.name
+      }
+    },
     error: null
   });
 };
