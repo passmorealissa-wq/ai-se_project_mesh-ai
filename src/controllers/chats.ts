@@ -10,7 +10,7 @@ export const createChats = async (req: Request, res: Response): Promise<void>  =
         res.status(400).json({
             success: false,
             data: null,
-            error: {message: "Title is required"}
+            error: {message: "title is required"}
         })
       return;  
     }
@@ -29,7 +29,7 @@ export const getChats = async (req: Request, res: Response): Promise<void> => {
    
     res.status(200).json({
       success: true,
-      data: { chats },
+      data: chats,
       error: null,  
     });
 }
@@ -41,7 +41,7 @@ export const getChatsById = async (req: Request, res: Response): Promise<void> =
         res.status(404).json({
             success: false,
             data: null,
-            error: {message: "Chat not found"}
+            error: {message: "chat not found"}
         });
         return;
     }

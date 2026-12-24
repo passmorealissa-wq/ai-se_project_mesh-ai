@@ -61,7 +61,7 @@ const { password: _password, ...userData } = user.toObject();
 
   res.status(201).json({
     success: true,
-    data: userData,
+    data: { ...userData, userId: user._id },
     error: null
   }); 
 };
@@ -108,7 +108,7 @@ export const postLogin = async (req: Request, res: Response): Promise<void> => {
 
   res.status(200).json({
     success: true,
-    data: { token, user: userData },
+    data: { token, user: userData, userId: user._id },
     error: null
   });
 };

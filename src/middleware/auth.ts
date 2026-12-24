@@ -8,7 +8,7 @@ export const auth = (req: Request, res: Response, next: NextFunction) => {
     return res.status(401).json({
       success: false,
       data: null,
-      error: { message: "Unauthorized" },
+      error: { message: "Authorized token required" },
     });
   }
 
@@ -17,7 +17,7 @@ export const auth = (req: Request, res: Response, next: NextFunction) => {
       return res.status(401).json({
         success: false,
         data: null,
-        error: { message: "Unauthorized" },
+        error: { message: "No token provided" },
       });
     }
 
@@ -32,7 +32,7 @@ export const auth = (req: Request, res: Response, next: NextFunction) => {
     return res.status(401).json({
       success: false,
       data: null,
-      error: { message: "Unauthorized" },
+      error: { message: "Invalid or expired token" },
     });
   }
 };
