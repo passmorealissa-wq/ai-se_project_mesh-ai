@@ -1,11 +1,18 @@
 import { Router } from 'express';
-import { getDocuments, postDocuments, getDocumentById, deleteDocument } from '../controllers/documents.js';
+import { getDocuments, uploadDocument, getDocumentById, deleteDocument } from '../controllers/documents.js';
+import { auth } from '../middleware/auth.js';
+import multer from 'multer';
+
+const upload = multer({ dest: 'uploads/' });
+
 
 const documentsRouter = Router();
 
+documentsRouter.use(auth);
+
 documentsRouter.get('/', getDocuments);
 
-documentsRouter.post('/', postDocuments);
+documentsRouter.post('/', upload.single('file'), uploadDocument);
 
 documentsRouter.get('/:id', getDocumentById);
 
