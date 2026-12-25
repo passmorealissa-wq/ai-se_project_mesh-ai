@@ -51,6 +51,7 @@ export const getChatsById = async (req: Request, res: Response): Promise<void> =
       success: true,
       data: { chat, messages },
       error: null,  
+      
     });
 }
 
