@@ -3,13 +3,31 @@ import bcrypt from 'bcrypt';
 import User from '../models/user.js';
 import jwt from 'jsonwebtoken';
 
-export const getCurrentUser = (req: Request, res: Response): void => {
+
+export const getCurrentUser = async (req: Request, res: Response): Promise<void> => {
+  if (!req.user) {
+  res.status(401).json({ success: false, data: null, error: { message: "Unauthorized" }
+   });
+  return;
+}
+  const userId = req.user.userId;
+  const user = await User.findById(userId).select("-password");
+  
+  if(!user) {
+    res.status(404).json({
+      success: false,
+      data: null,
+      error: { message: "User not found"},
+    });
+    return;
+  }
+
   res.status(200).json({
     success: true,
     data: {
-      id: "user_001",
-      username: "demo_user",
-      email: "demo@example.com",
+      userId: user._id,
+      name: user.name,
+      email: user.email
     },
     error: null
   });
@@ -55,8 +73,11 @@ export const postRegister = async (req: Request, res: Response): Promise<void> =
   name,
 });
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const { password: _password, ...userData } = user.toObject();
+const userData: Partial<typeof user> = {
+  name: user.name,
+  email: user.email
+};
+
     
 
   res.status(201).json({
@@ -101,10 +122,6 @@ export const postLogin = async (req: Request, res: Response): Promise<void> => {
   }
 
   const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET!, { expiresIn: '7d' });
-
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { password: _password, ...userData } = user.toObject();    
-
 
   res.status(200).json({
     success: true,
