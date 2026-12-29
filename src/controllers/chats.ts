@@ -51,18 +51,27 @@ export const getChatsById = async (req: Request, res: Response): Promise<void> =
       success: true,
       data: { chat, messages },
       error: null,  
+
     });
 }
 
-export const deleteChatById = (req: Request, res: Response): void => {
-    res.status(204).end();
+export const deleteChatById = async(req: Request, res: Response): Promise<void> => {
+    const deleteChat = await Chat.findOneAndDelete({ _id:
+        req.params.id, userId:req.user!.userId
+    });
     
-}
+    if (!deleteChat) {
+        res.status(404).json({
+            success: false,
+            data: null,
+            error: {message: "chat not found"}
+        });
+        return;
+    }
 
-export const postChatMessages = (req: Request, res: Response): void => {
-    res.status(201).json({ 
+    res.status(200).json({
         success: true,
-        data: { message: "Stub reply" },
+        data: { deleteChat },
         error: null,
-    });
+    }); 
 }
