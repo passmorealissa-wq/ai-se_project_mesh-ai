@@ -1,24 +1,26 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 
-export const auth = (req: Request, res: Response, next: NextFunction) => {
+export const auth = (req: Request, res: Response, next: NextFunction): void => {
   const authorization = req.get("Authorization");
 
   if (!authorization?.startsWith("Bearer ")) {
-    return res.status(401).json({
+    res.status(401).json({
       success: false,
       data: null,
       error: { message: "Authorized token required" },
     });
+    return;
   }
 
   const token = authorization.split(" ")[1];
     if (!token) {
-      return res.status(401).json({
+      res.status(401).json({
         success: false,
         data: null,
         error: { message: "No token provided" },
       });
+      return;
     }
 
   try {
@@ -29,10 +31,11 @@ export const auth = (req: Request, res: Response, next: NextFunction) => {
     req.user = payload;
     return next();
   } catch {
-    return res.status(401).json({
+    res.status(401).json({
       success: false,
       data: null,
       error: { message: "Invalid or expired token" },
     });
+    return;
   }
 };
