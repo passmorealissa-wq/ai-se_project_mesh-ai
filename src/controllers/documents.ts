@@ -70,7 +70,24 @@ export const getDocumentById = (req: Request, res: Response): void => {
     });
 }
 
-export const deleteDocument = (req: Request, res: Response): void => {
-    res.status(204).end();
-    
+export const deleteDocument = async(req: Request, res: Response): Promise<void> => {
+  const deleteDoc = await Document.findOneAndDelete({ _id:
+    req.params.id, userId:req.user!.userId
+  });
+   
+  if(!deleteDoc) {
+        res.status(404).json({
+            success: false,
+            data: null,
+            error: {message: "document not found"}
+        });
+        return;
+    }
+  
+  res.status(200).json({
+        success: true,
+        data: { deleteDoc },
+        error: null,
+    }); 
 }
+  
