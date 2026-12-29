@@ -48,7 +48,7 @@ export const postQuery = async (req: Request, res: Response) => {
 
   res.status(200).json({
     success: true,
-    data: { question, answer, chunks: ranked },
+    data: { answer },
     error: null,
   });
 };
